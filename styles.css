@@ -336,7 +336,134 @@ header {
 }
 
 /* ==========================================
-   PAGE 4 - CONTACT
+   PAGE 4 - PROJECTS
+   ========================================== */
+
+#projects {
+    background: linear-gradient(135deg, #020617, #0c2040, #172554);
+    color: #f8fafc;
+    text-align: center;
+}
+
+#projects h1 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.projects-intro {
+    color: #cbd5e1;
+    font-size: 16px;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+/* PROJECTS GRID */
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+/* PROJECT CARD */
+
+.project-card {
+    position: relative;
+    background: rgba(30, 41, 59, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 18px;
+    padding: 30px 24px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+    overflow: hidden;
+}
+
+.project-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #0284c7, #38bdf8, #6366f1);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: #38bdf8;
+    box-shadow: 0 15px 40px rgba(56, 189, 248, 0.15);
+}
+
+/* PROJECT NUMBER */
+
+.project-number {
+    color: #38bdf8;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+/* PROJECT TITLES */
+
+.project-card h2 {
+    color: #ffffff;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.project-card h3 {
+    color: #38bdf8;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+/* PROJECT DESCRIPTION */
+
+.project-card p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* PROJECT TECHNOLOGY TAGS */
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.project-tech span {
+    display: inline-block;
+    background: rgba(2, 132, 199, 0.15);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 20px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.project-tech span:hover {
+    background: #0284c7;
+    color: white;
+}
+
+/* ==========================================
+   PAGE 5 - CONTACT
    ========================================== */
 
 #contact {
@@ -516,6 +643,11 @@ footer p {
     .navbar {
         gap: 25px;
     }
+
+    .projects-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
 }
 
 /* ==========================================
@@ -533,12 +665,13 @@ footer p {
     }
 
     .navbar {
-        gap: 18px;
-        padding: 16px 10px;
+        gap: 12px;
+        padding: 16px 8px;
+        flex-wrap: wrap;
     }
 
     .navbar a {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     #home h1 {
@@ -602,6 +735,29 @@ footer p {
         font-size: 12px;
     }
 
+    /* MOBILE PROJECTS */
+
+    .projects-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .project-card {
+        padding: 25px 20px;
+    }
+
+    .project-card h2 {
+        font-size: 21px;
+    }
+
+    .project-card p {
+        font-size: 13px;
+    }
+
+    .projects-intro {
+        font-size: 14px;
+    }
+
     #contact form {
         padding: 22px;
     }
@@ -614,6 +770,7 @@ footer p {
         display: inline-block;
         margin: 5px;
     }
+
 }
 
 /* ACCESSIBILITY */
